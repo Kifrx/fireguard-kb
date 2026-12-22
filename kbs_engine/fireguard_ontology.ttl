@@ -1,0 +1,138 @@
+@prefix fg:   <http://fireguard-kb.org/ontology#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+
+# 1. CLASSES
+fg:ThermalAnomaly       a owl:Class .
+fg:VegetationHotspot    a owl:Class ; rdfs:subClassOf fg:ThermalAnomaly .
+fg:VolcanicSource       a owl:Class ; rdfs:subClassOf fg:ThermalAnomaly .
+fg:StaticLandSource     a owl:Class ; rdfs:subClassOf fg:ThermalAnomaly .
+fg:OffshoreSource       a owl:Class ; rdfs:subClassOf fg:ThermalAnomaly .
+
+fg:AdministrativeRegion a owl:Class .
+fg:Province             a owl:Class ; rdfs:subClassOf fg:AdministrativeRegion .
+fg:RegencyOrCity        a owl:Class ; rdfs:subClassOf fg:AdministrativeRegion .
+
+fg:WeatherObservation   a owl:Class .
+fg:ConfidenceLevel      a owl:Class .
+fg:Recommendation       a owl:Class .
+fg:CommandAuthority     a owl:Class .
+fg:RegulatorySource     a owl:Class .
+fg:InferenceRule        a owl:Class .
+
+
+# 2. OBJECT PROPERTIES
+fg:locatedIn          a owl:ObjectProperty ; rdfs:domain fg:ThermalAnomaly ; rdfs:range fg:RegencyOrCity .
+fg:partOf             a owl:ObjectProperty ; rdfs:domain fg:RegencyOrCity  ; rdfs:range fg:Province .
+fg:managedBy          a owl:ObjectProperty ; rdfs:domain fg:RegencyOrCity  ; rdfs:range fg:CommandAuthority .
+fg:hasWeather         a owl:ObjectProperty ; rdfs:domain fg:ThermalAnomaly ; rdfs:range fg:WeatherObservation .
+fg:hasConfidenceLevel a owl:ObjectProperty ; rdfs:domain fg:ThermalAnomaly ; rdfs:range fg:ConfidenceLevel .
+fg:hasRecommendation  a owl:ObjectProperty ; rdfs:domain fg:ThermalAnomaly ; rdfs:range fg:Recommendation .
+fg:triggeredRule      a owl:ObjectProperty ; rdfs:domain fg:ThermalAnomaly ; rdfs:range fg:InferenceRule .
+fg:basedOnSource      a owl:ObjectProperty ; rdfs:domain fg:Recommendation ; rdfs:range fg:RegulatorySource .
+
+
+# 3. DATA PROPERTIES
+fg:hasLatitude    a owl:DatatypeProperty ; rdfs:domain fg:ThermalAnomaly     ; rdfs:range xsd:float .
+fg:hasLongitude   a owl:DatatypeProperty ; rdfs:domain fg:ThermalAnomaly     ; rdfs:range xsd:float .
+fg:acqDate        a owl:DatatypeProperty ; rdfs:domain fg:ThermalAnomaly     ; rdfs:range xsd:date .
+fg:acqTime        a owl:DatatypeProperty ; rdfs:domain fg:ThermalAnomaly     ; rdfs:range xsd:integer .
+fg:hasFRP         a owl:DatatypeProperty ; rdfs:domain fg:ThermalAnomaly     ; rdfs:range xsd:float .
+fg:hasTempC       a owl:DatatypeProperty ; rdfs:domain fg:WeatherObservation ; rdfs:range xsd:float .
+fg:hasRainMm      a owl:DatatypeProperty ; rdfs:domain fg:WeatherObservation ; rdfs:range xsd:float .
+fg:rainStatus     a owl:DatatypeProperty ; rdfs:domain fg:WeatherObservation ; rdfs:range xsd:string .
+fg:validationNote a owl:DatatypeProperty ; rdfs:domain fg:ThermalAnomaly     ; rdfs:range xsd:string .
+fg:ruleId         a owl:DatatypeProperty ; rdfs:domain fg:InferenceRule      ; rdfs:range xsd:string .
+
+
+# 4. STATIC INDIVIDUALS — REGULATORY & TECHNICAL SOURCES (BAB II TABEL 2)
+fg:Src_PermenLHK_32_2016 a fg:RegulatorySource ; rdfs:label "Permen LHK No. 32 Tahun 2016 (Deteksi Dini & Groundcheck)" .
+fg:Src_PermenLHK_P8_2018 a fg:RegulatorySource ; rdfs:label "Permen LHK No. P.8 Tahun 2018 (Prosedur Pengecekan Lapangan)" .
+fg:Src_PermenLHK_P9_2018 a fg:RegulatorySource ; rdfs:label "Permen LHK No. P.9 Tahun 2018 Pasal 6-7 (Parameter Hari Tanpa Hujan)" .
+fg:Src_BMKG_9_2019       a fg:RegulatorySource ; rdfs:label "Peraturan BMKG No. 9 Tahun 2019 Pasal 5 (Hari Tanpa Hujan < 1 mm/hari)" .
+fg:Src_PP_4_2001         a fg:RegulatorySource ; rdfs:label "PP No. 4 Tahun 2001 (Pengendalian Kerusakan akibat Karhutla)" .
+fg:Src_Inpres_3_2020     a fg:RegulatorySource ; rdfs:label "Inpres No. 3 Tahun 2020 (Koordinasi Penanggulangan Karhutla)" .
+fg:Src_NASA_VIIRS        a fg:RegulatorySource ; rdfs:label "Dokumentasi NASA FIRMS VIIRS 375m (Confidence, Type, FRP)" .
+fg:Src_SystemValidation  a fg:RegulatorySource ; rdfs:label "Aturan Validasi Integritas Data FireGuard-KB" .
+
+
+# 5. STATIC INDIVIDUALS — CONFIDENCE & RECOMMENDATIONS (BAB III)
+fg:Conf_Low     a fg:ConfidenceLevel ; rdfs:label "Tingkat keyakinan deteksi rendah (l)" .
+fg:Conf_Nominal a fg:ConfidenceLevel ; rdfs:label "Tingkat keyakinan deteksi nominal (n)" .
+fg:Conf_High    a fg:ConfidenceLevel ; rdfs:label "Tingkat keyakinan deteksi tinggi (h)" .
+
+fg:Rec_P01 a fg:Recommendation ;
+    rdfs:label "Prioritaskan verifikasi lapangan dengan perhatian tambahan terhadap kondisi tanpa hujan" ;
+    fg:basedOnSource fg:Src_NASA_VIIRS, fg:Src_PermenLHK_32_2016, fg:Src_PermenLHK_P8_2018, fg:Src_PermenLHK_P9_2018, fg:Src_BMKG_9_2019 .
+
+fg:Rec_P02 a fg:Recommendation ;
+    rdfs:label "Prioritaskan verifikasi lapangan" ;
+    fg:basedOnSource fg:Src_NASA_VIIRS, fg:Src_PermenLHK_32_2016, fg:Src_PermenLHK_P8_2018 .
+
+fg:Rec_P02b a fg:Recommendation ;
+    rdfs:label "Prioritaskan verifikasi lapangan (informasi curah hujan tidak tersedia)" ;
+    fg:basedOnSource fg:Src_NASA_VIIRS, fg:Src_PermenLHK_32_2016, fg:Src_PermenLHK_P8_2018 .
+
+fg:Rec_P03 a fg:Recommendation ;
+    rdfs:label "Lakukan konfirmasi deteksi terlebih dahulu" ;
+    fg:basedOnSource fg:Src_NASA_VIIRS .
+
+fg:Rec_P04 a fg:Recommendation ;
+    rdfs:label "Tidak diprioritaskan sebagai dugaan kebakaran vegetasi" ;
+    fg:basedOnSource fg:Src_NASA_VIIRS .
+
+fg:Rec_P05 a fg:Recommendation ;
+    rdfs:label "Periksa data sebelum tindak lanjut" ;
+    fg:basedOnSource fg:Src_SystemValidation .
+
+
+# 6. STATIC INDIVIDUALS — REGIONS & AUTHORITIES (10 KAB/KOTA KALTIM)
+fg:Prov_Kalimantan_Timur a fg:Province ; rdfs:label "Kalimantan Timur" .
+
+fg:Reg_Berau               a fg:RegencyOrCity ; rdfs:label "Berau"               ; fg:partOf fg:Prov_Kalimantan_Timur ; fg:managedBy fg:Auth_BPBD_Berau .
+fg:Reg_Kutai_Timur         a fg:RegencyOrCity ; rdfs:label "Kutai Timur"         ; fg:partOf fg:Prov_Kalimantan_Timur ; fg:managedBy fg:Auth_BPBD_Kutai_Timur .
+fg:Reg_Kutai_Kartanegara   a fg:RegencyOrCity ; rdfs:label "Kutai Kartanegara"   ; fg:partOf fg:Prov_Kalimantan_Timur ; fg:managedBy fg:Auth_BPBD_Kutai_Kartanegara .
+fg:Reg_Kutai_Barat         a fg:RegencyOrCity ; rdfs:label "Kutai Barat"         ; fg:partOf fg:Prov_Kalimantan_Timur ; fg:managedBy fg:Auth_BPBD_Kutai_Barat .
+fg:Reg_Paser               a fg:RegencyOrCity ; rdfs:label "Paser"               ; fg:partOf fg:Prov_Kalimantan_Timur ; fg:managedBy fg:Auth_BPBD_Paser .
+fg:Reg_Mahakam_Ulu         a fg:RegencyOrCity ; rdfs:label "Mahakam Ulu"         ; fg:partOf fg:Prov_Kalimantan_Timur ; fg:managedBy fg:Auth_BPBD_Mahakam_Ulu .
+fg:Reg_Penajam_Paser_Utara a fg:RegencyOrCity ; rdfs:label "Penajam Paser Utara" ; fg:partOf fg:Prov_Kalimantan_Timur ; fg:managedBy fg:Auth_BPBD_PPU .
+fg:Reg_Kota_Balikpapan     a fg:RegencyOrCity ; rdfs:label "Kota Balikpapan"     ; fg:partOf fg:Prov_Kalimantan_Timur ; fg:managedBy fg:Auth_BPBD_Balikpapan .
+fg:Reg_Kota_Bontang        a fg:RegencyOrCity ; rdfs:label "Kota Bontang"        ; fg:partOf fg:Prov_Kalimantan_Timur ; fg:managedBy fg:Auth_BPBD_Bontang .
+fg:Reg_Kota_Samarinda      a fg:RegencyOrCity ; rdfs:label "Kota Samarinda"      ; fg:partOf fg:Prov_Kalimantan_Timur ; fg:managedBy fg:Auth_BPBD_Samarinda .
+
+fg:Auth_BPBD_Berau             a fg:CommandAuthority ; rdfs:label "BPBD Kabupaten Berau" .
+fg:Auth_BPBD_Kutai_Timur       a fg:CommandAuthority ; rdfs:label "BPBD Kabupaten Kutai Timur" .
+fg:Auth_BPBD_Kutai_Kartanegara a fg:CommandAuthority ; rdfs:label "BPBD Kabupaten Kutai Kartanegara" .
+fg:Auth_BPBD_Kutai_Barat       a fg:CommandAuthority ; rdfs:label "BPBD Kabupaten Kutai Barat" .
+fg:Auth_BPBD_Paser             a fg:CommandAuthority ; rdfs:label "BPBD Kabupaten Paser" .
+fg:Auth_BPBD_Mahakam_Ulu       a fg:CommandAuthority ; rdfs:label "BPBD Kabupaten Mahakam Ulu" .
+fg:Auth_BPBD_PPU               a fg:CommandAuthority ; rdfs:label "BPBD Kabupaten Penajam Paser Utara" .
+fg:Auth_BPBD_Balikpapan        a fg:CommandAuthority ; rdfs:label "BPBD Kota Balikpapan" .
+fg:Auth_BPBD_Bontang           a fg:CommandAuthority ; rdfs:label "BPBD Kota Bontang" .
+fg:Auth_BPBD_Samarinda         a fg:CommandAuthority ; rdfs:label "BPBD Kota Samarinda" .
+
+
+# 7. STATIC INDIVIDUALS — INFERENCE RULES (V01-V04, H01-H07, E01-E03, P01-P05)
+fg:Rule_V01  a fg:InferenceRule ; fg:ruleId "V01"  ; rdfs:label "Validasi rentang koordinat latitude/longitude" .
+fg:Rule_V02  a fg:InferenceRule ; fg:ruleId "V02"  ; rdfs:label "Validasi format tanggal dan waktu pengamatan" .
+fg:Rule_V03  a fg:InferenceRule ; fg:ruleId "V03"  ; rdfs:label "Validasi nilai confidence (l, n, h)" .
+fg:Rule_V04  a fg:InferenceRule ; fg:ruleId "V04"  ; rdfs:label "Validasi nilai type (0, 1, 2, 3)" .
+fg:Rule_H01  a fg:InferenceRule ; fg:ruleId "H01"  ; rdfs:label "Interpretasi confidence = l (rendah)" .
+fg:Rule_H02  a fg:InferenceRule ; fg:ruleId "H02"  ; rdfs:label "Interpretasi confidence = n (nominal)" .
+fg:Rule_H03  a fg:InferenceRule ; fg:ruleId "H03"  ; rdfs:label "Interpretasi confidence = h (tinggi)" .
+fg:Rule_H04  a fg:InferenceRule ; fg:ruleId "H04"  ; rdfs:label "Interpretasi type = 0 (dugaan kebakaran vegetasi)" .
+fg:Rule_H05  a fg:InferenceRule ; fg:ruleId "H05"  ; rdfs:label "Interpretasi type = 1 (sumber panas vulkanik aktif)" .
+fg:Rule_H06  a fg:InferenceRule ; fg:ruleId "H06"  ; rdfs:label "Interpretasi type = 2 (sumber panas statis lainnya)" .
+fg:Rule_H07  a fg:InferenceRule ; fg:ruleId "H07"  ; rdfs:label "Interpretasi type = 3 (deteksi wilayah perairan)" .
+fg:Rule_E01  a fg:InferenceRule ; fg:ruleId "E01"  ; rdfs:label "Interpretasi rain_mm < 1 (hari tanpa hujan - BMKG)" .
+fg:Rule_E02  a fg:InferenceRule ; fg:ruleId "E02"  ; rdfs:label "Interpretasi rain_mm >= 1 (terdapat curah hujan)" .
+fg:Rule_E03  a fg:InferenceRule ; fg:ruleId "E03"  ; rdfs:label "Interpretasi rain_mm kosong (data hujan tidak tersedia)" .
+fg:Rule_P01  a fg:InferenceRule ; fg:ruleId "P01"  ; rdfs:label "Tindak lanjut: verifikasi lapangan + perhatian hari tanpa hujan" .
+fg:Rule_P02  a fg:InferenceRule ; fg:ruleId "P02"  ; rdfs:label "Tindak lanjut: verifikasi lapangan (ada hujan)" .
+fg:Rule_P02b a fg:InferenceRule ; fg:ruleId "P02b" ; rdfs:label "Tindak lanjut: verifikasi lapangan (tanpa data hujan)" .
+fg:Rule_P03  a fg:InferenceRule ; fg:ruleId "P03"  ; rdfs:label "Tindak lanjut: konfirmasi deteksi terlebih dahulu" .
+fg:Rule_P04  a fg:InferenceRule ; fg:ruleId "P04"  ; rdfs:label "Tindak lanjut: tidak diprioritaskan sebagai kebakaran vegetasi" .
+fg:Rule_P05  a fg:InferenceRule ; fg:ruleId "P05"  ; rdfs:label "Tindak lanjut: periksa data sebelum proses inferensi" .

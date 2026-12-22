@@ -1,0 +1,7 @@
+pandas
+rdflib
+streamlit
+folium
+streamlit-folium
+pyvis
+tabulate
