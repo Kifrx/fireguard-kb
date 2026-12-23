@@ -6,6 +6,36 @@ Instead of relying on black-box machine learning models, FireGuard-KB combines a
 
 ---
 
+## Table of Contents
+
+- [Key Features](#key-features)
+- [System Architecture](#system-architecture)
+- [Dataset & Knowledge Sources](#dataset--knowledge-sources)
+- [Knowledge Base Summary](#knowledge-base-summary)
+- [Quick Start](#quick-start)
+- [Streamlit Dashboard Guide (`app.py`)](#streamlit-dashboard-guide-apppy)
+  - [1. How to Open the Web Dashboard](#1-how-to-open-the-web-dashboard)
+  - [2. What You Can Input & What the Web App Decides](#2-what-you-can-input--what-the-web-app-decides)
+  - [3. Step-by-Step Guide for Each Page](#3-step-by-step-guide-for-each-page)
+- [Evaluation Results](#evaluation-results)
+- [Limitations & Disclaimer](#limitations--disclaimer)
+
+### Daftar Isi (Bahasa Indonesia)
+
+- [Fitur Utama](#key-features)
+- [Arsitektur Sistem](#system-architecture)
+- [Dataset & Sumber Pengetahuan](#dataset--knowledge-sources)
+- [Ringkasan Basis Pengetahuan](#knowledge-base-summary)
+- [Panduan Cepat (Quick Start)](#quick-start)
+- [Panduan Dashboard Web Streamlit (`app.py`)](#streamlit-dashboard-guide-apppy)
+  - [1. Cara Membuka Dashboard Web](#1-cara-membuka-dashboard-web)
+  - [2. Apa Saja yang Bisa Diinput & Ditentukan Web](#2-apa-saja-yang-bisa-diinput--ditentukan-web)
+  - [3. Panduan Lengkap Setiap Halaman](#3-panduan-lengkap-setiap-halaman)
+- [Hasil Evaluasi](#evaluation-results)
+- [Batasan & Disclaimer](#limitations--disclaimer)
+
+---
+
 ## Key Features
 
 - **Hybrid Knowledge Representation:** Separates procedural inference (**20 IF–THEN production rules**) from semantic domain knowledge (**RDF/OWL ontology** in Turtle format).
@@ -179,18 +209,6 @@ streamlit run app.py
 ---
 
 ## Streamlit Dashboard Guide (`app.py`)
-
-### Table of Contents (English)
-- [1. How to Open the Web Dashboard](#1-how-to-open-the-web-dashboard)
-- [2. What You Can Input & What the Web App Decides](#2-what-you-can-input--what-the-web-app-decides)
-- [3. Step-by-Step Guide for Each Page](#3-step-by-step-guide-for-each-page)
-
-### Daftar Isi (Bahasa Indonesia)
-- [1. Cara Membuka Dashboard Web](#1-cara-membuka-dashboard-web)
-- [2. Apa Saja yang Bisa Diinput & Ditentukan Web](#2-apa-saja-yang-bisa-diinput--ditentukan-web)
-- [3. Panduan Lengkap Setiap Halaman](#3-panduan-lengkap-setiap-halaman)
-
----
 
 ### 1. How to Open the Web Dashboard
 
