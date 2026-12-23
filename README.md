@@ -178,6 +178,112 @@ streamlit run app.py
 
 ---
 
+## Streamlit Dashboard Guide (`app.py`)
+
+### Table of Contents (English)
+- [1. How to Open the Web Dashboard](#1-how-to-open-the-web-dashboard)
+- [2. What You Can Input & What the Web App Decides](#2-what-you-can-input--what-the-web-app-decides)
+- [3. Step-by-Step Guide for Each Page](#3-step-by-step-guide-for-each-page)
+
+### Daftar Isi (Bahasa Indonesia)
+- [1. Cara Membuka Dashboard Web](#1-cara-membuka-dashboard-web)
+- [2. Apa Saja yang Bisa Diinput & Ditentukan Web](#2-apa-saja-yang-bisa-diinput--ditentukan-web)
+- [3. Panduan Lengkap Setiap Halaman](#3-panduan-lengkap-setiap-halaman)
+
+---
+
+### 1. How to Open the Web Dashboard
+
+1. Open your terminal inside the `fireguard-kb` folder and activate your virtual environment (`.venv`).
+2. Run:
+   ```bash
+   streamlit run app.py
+   ```
+3. Your browser will open `http://localhost:8501` automatically (if not, open that URL manually). The light theme is already set in `.streamlit/config.toml`.
+
+### 2. What You Can Input & What the Web App Decides
+
+In **FireGuard-KB**, you can either **explore 5,231 real 2025 East Kalimantan hotspots** or **enter your own custom hotspot data** (on page `03 Prioritas & Penalaran`) to see what action should be taken.
+
+**Inputs you can enter in the `Atribut observasi` (What-If) form:**
+- **`Kabupaten / kota`:** Pick one of the 10 regencies/cities in East Kalimantan (used to find the responsible BPBD office).
+- **`Latitude` & `Longitude`:** Hotspot coordinates (entering out-of-range values like `120.5` triggers validation rule `V01 → P05`).
+- **`Tanggal (YYYY-MM-DD)` & `Waktu (HHMM UTC)`:** Detection date and time (invalid date/time triggers `V02 → P05`).
+- **`Confidence`:** Satellite detection confidence — `h` (High), `n` (Nominal), `l` (Low), or `(kosong)` to test missing data (`V03 → P05`).
+- **`Jenis sumber (type)`:** Heat source type — `0` (Vegetation fire), `1` (Volcanic), `2` (Static land heat such as industry/mining), `3` (Offshore/water), or `(kosong)` (`V04 → P05`).
+- **`Data curah hujan tidak tersedia` (checkbox) & `Curah hujan harian (mm)`:** Daily rainfall amount (`< 1 mm` = dry day `E01`, `>= 1 mm` = rainy day `E02`). Turn the checkbox **ON** to test missing rainfall data (`NaN` → triggers `E03` and `P02b` without crashing).
+- **`FRP (MW)` & `Suhu (°C)`:** Supporting fire power and daily temperature context.
+
+**What the web app determines for you when you click `Jalankan inferensi`:**
+1. **Priority Recommendation (`P01`, `P02`, `P02b`, `P03`, `P04`, or `P05`):** Tells you whether the hotspot needs urgent field verification on a dry day (`P01`), regular field verification (`P02` / `P02b`), confirmation first (`P03`), can be skipped as non-vegetation (`P04`), or has a data error (`P05`).
+2. **Responsible BPBD Authority:** Automatically links the chosen regency/city to the right local BPBD command office (e.g., *BPBD Kabupaten Berau*).
+3. **3-Step Reasoning Trace (`L0 → L1 → L2`):** Shows every rule that fired at Validation (`V01–V04`), Interpretation (`H01–H07`, `E01–E03`), and Final Decision (`P01–P05`).
+4. **Legal & Technical References:** Lists the exact regulations (Permen LHK, BMKG, NASA VIIRS) behind that recommendation.
+5. **Interactive RDF Graph & SPARQL Query:** Draws how the hotspot connects to its rules, weather, region, and recommendation (drag to move, click **`+`**, **`−`**, or **`⟲`** in the top-right corner to zoom or reset).
+
+### 3. Step-by-Step Guide for Each Page
+
+Use the left sidebar (`01`–`04`) or the **Previous / Next** buttons at the bottom of each page to move around. Click `<<` / `>>` at the top-left to collapse or open the sidebar, and watch the live **Observasi Aktif** counter update as you filter.
+
+- **`01 Ringkasan` (Summary & Trends):**
+  - Use **Saring observasi** at the top to filter by date range, regency/city, recommendation code, confidence, or heat source type (click **Reset filter** to clear).
+  - Read the dot atlas map, recommendation bar (`P01`–`P04`), monthly trend chart, daily calendar, 10-regency BPBD ranking, and rainfall data coverage.
+- **`02 Peta Pemantauan` (Interactive Map & Table):**
+  - Choose a basemap (**OpenStreetMap**, **Topografi**, **Satelit**), toggle **Kelompokkan titik** (marker clustering), and slide **Titik maksimum di peta** (`P01` points always load first).
+  - Click any colored dot on the map—or search and click a row in the table—to view its full details on the right panel. Click **Lihat penalarannya →** to open its full reasoning on page `03`, or click **Unduh hasil inferensi tersaring (.csv)** to save the filtered table.
+- **`03 Prioritas & Penalaran` (Priority Check & What-If Simulator):**
+  - Click any quick preset button (**Berau · P01**, **TC02 · Hujan**, **TC10 · Kosong**, **TC05 · Statis**, **TC09 · Invalid**) or edit the form and click **Jalankan inferensi** to inspect the verdict, 3-layer trace, regulations, RDF graph, and raw triples/SPARQL.
+- **`04 Basis Pengetahuan` (Rules, References & Tests):**
+  - Switch between the 4 tabs to inspect all **20 IF–THEN rules** (filterable by layer), **9 legal/technical references** + **21 dataset attributes**, live **TC01–TC12** test results (`12/12` passed, `20/20` rules covered + rule activation chart), and the **RDF/OWL ontology** (`fireguard_ontology.ttl`).
+
+---
+
+### 1. Cara Membuka Dashboard Web
+
+1. Buka terminal di dalam folder `fireguard-kb` dan aktifkan virtual environment (`.venv`).
+2. Jalankan perintah:
+   ```bash
+   streamlit run app.py
+   ```
+3. Browser akan otomatis membuka `http://localhost:8501` (jika belum, buka alamat tersebut secara manual). Tema terang sudah diatur otomatis di `.streamlit/config.toml`.
+
+### 2. Apa Saja yang Bisa Diinput & Ditentukan Web
+
+Di **FireGuard-KB**, kamu bisa **menjelajahi 5.231 titik panas asli Kalimantan Timur 2025** atau **memasukkan data titik panas sendiri** (di halaman `03 Prioritas & Penalaran`) untuk mengetahui tindakan apa yang harus diambil.
+
+**Input yang bisa dimasukkan pada formulir `Atribut observasi` (What-If):**
+- **`Kabupaten / kota`:** Pilih salah satu dari 10 kabupaten/kota di Kalimantan Timur (untuk menentukan otoritas BPBD yang berwenang).
+- **`Latitude` & `Longitude`:** Koordinat titik panas (jika diisi angka tidak valid seperti `120.5`, sistem memicu aturan validasi `V01 → P05`).
+- **`Tanggal (YYYY-MM-DD)` & `Waktu (HHMM UTC)`:** Tanggal dan jam pengamatan satelit (format salah memicu `V02 → P05`).
+- **`Confidence`:** Tingkat keyakinan satelit — `h` (Tinggi), `n` (Nominal), `l` (Rendah), atau `(kosong)` untuk menguji data kosong (`V03 → P05`).
+- **`Jenis sumber (type)`:** Jenis sumber panas — `0` (Kebakaran vegetasi), `1` (Vulkanik), `2` (Sumber panas statis seperti industri/tambang), `3` (Perairan), atau `(kosong)` (`V04 → P05`).
+- **`Data curah hujan tidak tersedia` (centang) & `Curah hujan harian (mm)`:** Curah hujan harian (`< 1 mm` = hari tanpa hujan `E01`, `>= 1 mm` = ada hujan `E02`). Centang kotaknya untuk menguji kondisi data hujan kosong (`NaN` → memicu `E03` dan `P02b` dengan aman).
+- **`FRP (MW)` & `Suhu (°C)`:** Informasi pendukung daya radiasi api dan suhu udara harian.
+
+**Hasil yang ditentukan web setelah klik `Jalankan inferensi`:**
+1. **Rekomendasi Tindak Lanjut (`P01`, `P02`, `P02b`, `P03`, `P04`, atau `P05`):** Menentukan apakah titik perlu diprioritaskan verifikasi lapangan dengan perhatian hari tanpa hujan (`P01`), verifikasi lapangan (`P02` / `P02b`), konfirmasi deteksi dulu (`P03`), disaring sebagai non-vegetasi (`P04`), atau diperiksa datanya (`P05`).
+2. **Otoritas BPBD Berwenang:** Otomatis memetakan kabupaten/kota ke kantor BPBD setempat (misalnya *BPBD Kabupaten Berau*).
+3. **Alur Penalaran 3 Lapis (`L0 → L1 → L2`):** Menampilkan aturan yang aktif pada tahap Validasi (`V01–V04`), Interpretasi (`H01–H07`, `E01–E03`), dan Keputusan Akhir (`P01–P05`).
+4. **Rujukan Regulasi & Teknis:** Menampilkan dasar hukum dan standar teknis (Permen LHK, BMKG, NASA VIIRS) yang mendukung rekomendasi tersebut.
+5. **Graf RDF Interaktif & Query SPARQL:** Memvisualisasikan hubungan antara titik panas, aturan, cuaca, wilayah, dan rekomendasi (seret untuk menggeser, klik **`+`**, **`−`**, atau **`⟲`** di kanan atas untuk zoom/reset).
+
+### 3. Panduan Lengkap Setiap Halaman
+
+Gunakan menu sidebar kiri (`01`–`04`) atau tombol **Sebelumnya / Selanjutnya** di bawah tiap halaman untuk berpindah. Klik `<<` / `>>` di pojok kiri atas untuk menutup/membuka sidebar, dan pantau kartu **Observasi Aktif** yang selalu mengikuti filter aktif.
+
+- **`01 Ringkasan`:**
+  - Gunakan **Saring observasi** di atas halaman untuk memfilter berdasarkan tanggal, kabupaten/kota, kode rekomendasi, *confidence*, atau jenis sumber panas (klik **Reset filter** untuk mereset).
+  - Lihat atlas titik spasial, pita proporsi (`P01`–`P04`), grafik tren bulanan, kalender harian, peringkat 10 wilayah BPBD, dan cakupan data hujan.
+- **`02 Peta Pemantauan`:**
+  - Pilih peta dasar (**OpenStreetMap**, **Topografi**, **Satelit**), atur **Kelompokkan titik** (*cluster*), dan geser **Titik maksimum di peta** (titik `P01` selalu didahulukan).
+  - Klik titik di peta—atau cari dan klik baris di tabel—untuk melihat detail lengkapnya di panel kanan. Klik **Lihat penalarannya →** untuk langsung membuka analisisnya di halaman `03`, atau klik **Unduh hasil inferensi tersaring (.csv)** untuk mengunduh data CSV.
+- **`03 Prioritas & Penalaran`:**
+  - Klik salah satu tombol skenario cepat (**Berau · P01**, **TC02 · Hujan**, **TC10 · Kosong**, **TC05 · Statis**, **TC09 · Invalid**) atau isi formulir lalu klik **Jalankan inferensi** untuk melihat putusan, jejak 3 lapis, regulasi, graf RDF, dan daftar triple/SPARQL.
+- **`04 Basis Pengetahuan`:**
+  - Jelajahi 4 tab berisi **20 aturan IF–THEN** (bisa difilter per lapisan), **9 sumber regulasi/teknis** + **21 atribut dataset**, hasil evaluasi otomatis **TC01–TC12** (`12/12` lulus, `20/20` aturan tercakup + grafik frekuensi aktivasi), serta **skema ontologi RDF/OWL** (`fireguard_ontology.ttl`).
+
+---
+
 ## Evaluation Results
 
 Verified via `python -m kbs_engine.evaluate`:
